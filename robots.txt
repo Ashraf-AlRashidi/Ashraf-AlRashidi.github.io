@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ashraf-alrashidi.github.io/sitemap.xml
