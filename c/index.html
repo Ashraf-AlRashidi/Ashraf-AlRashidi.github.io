@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حملة صدقة جارية | تطبيق شغف</title>
+  <meta name="description" content="شارك في حملة الصدقة الجارية بالتسبيح وقراءة القرآن والصلاة على النبي ﷺ عبر تطبيق شغف." />
+  <meta property="og:title" content="حملة صدقة جارية | تطبيق شغف" />
+  <meta property="og:description" content="شارك معنا في التسبيح وقراءة القرآن والصلاة على النبي ﷺ عبر تطبيق شغف." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0F0D" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0A0F0D;
+      --card: #111A16;
+      --border: rgba(0, 200, 150, 0.32);
+      --green: #00C896;
+      --green-dark: #009B74;
+      --gold: #FFD166;
+      --blue: #5BC4FF;
+      --purple: #D08CFF;
+      --text: #E8F5F0;
+      --muted: #8FA89C;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #13251E 0%, var(--bg) 60%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .brand {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 200, 150, 0.14);
+      color: var(--green);
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .subtitle { margin: 0; color: var(--muted); font-size: 14px; }
+    h1 { margin: 6px 0 10px; font-size: 25px; font-weight: 800; color: #FFFFFF; line-height: 1.4; }
+    .dua {
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #D5E8E0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .code-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px dashed rgba(255, 209, 102, 0.5);
+      border-radius: 14px;
+      padding: 8px 16px;
+      margin-bottom: 18px;
+    }
+    .code-label { font-size: 12px; color: var(--muted); }
+    .code-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--gold);
+      direction: ltr;
+    }
+    .stats {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stats.visible { display: grid; }
+    .stat {
+      background: var(--bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 10px 8px;
+    }
+    .stat-val { font-size: 18px; font-weight: 800; color: var(--green); }
+    .stat-lbl { font-size: 12px; color: var(--muted); }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      margin-bottom: 10px;
+      transition: opacity 0.15s ease;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #05130E;
+    }
+    .btn-secondary {
+      background: rgba(255, 209, 102, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(255, 209, 102, 0.4);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      padding: 10px 14px;
+    }
+    .note { margin: 12px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .toast { margin-top: 10px; font-size: 13px; color: var(--green); min-height: 20px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">شغف | Shaghaf • صدقة جارية</div>
+    <p class="subtitle" id="campaign-subtitle">حملة صدقة جارية</p>
+    <h1 id="campaign-name">شارك في الصدقة الجارية</h1>
+    <p class="dua" id="campaign-dua">
+      اللهم اغفر له وارحمه وعافه واعفُ عنه وأكرم نزله ووسع مدخله واجعل قبره روضة من رياض الجنة.
+    </p>
+
+    <div class="code-box" id="code-box" style="display: none;">
+      <span class="code-label">كود الحملة</span>
+      <span class="code-value" id="code-value">------</span>
+    </div>
+
+    <div class="stats" id="stats-grid">
+      <div class="stat">
+        <div class="stat-val" id="stat-tasbih">0</div>
+        <div class="stat-lbl">تسبيح</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="stat-salawat" style="color:var(--purple);">0</div>
+        <div class="stat-lbl">صلاة على النبي ﷺ</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="stat-pages" style="color:var(--gold);">0</div>
+        <div class="stat-lbl">صفحات القرآن</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="stat-surahs" style="color:var(--blue);">0</div>
+        <div class="stat-lbl">سور / أجزاء</div>
+      </div>
+    </div>
+
+    <a class="btn btn-primary" id="open-app-btn" href="#">افتح في التطبيق</a>
+    <a class="btn btn-secondary" id="play-store-btn" href="https://play.google.com/store/apps/details?id=com.ashraf.first_app">تحميل التطبيق من جوجل بلاي</a>
+    <button class="btn btn-ghost" id="copy-code-btn" type="button" style="display: none;">نسخ كود الحملة</button>
+
+    <div class="toast" id="toast"></div>
+    <p class="note">
+      عند تثبيت التطبيق من جوجل بلاي عبر الزر أعلاه، ستُفتح هذه الحملة تلقائياً عند أول تشغيل للتطبيق.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var FIREBASE_PROJECT_ID = 'shaghaf-ashraf';
+      var PACKAGE_ID = 'com.ashraf.first_app';
+      var CODE_REGEX = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/;
+
+      function extractCode() {
+        var params = new URLSearchParams(window.location.search);
+        var q = (params.get('code') || params.get('campaign') || '').trim().toUpperCase();
+        if (CODE_REGEX.test(q)) return q;
+
+        var pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (pathParts.length >= 2 && pathParts[0].toLowerCase() === 'c') {
+          var c = pathParts[1].trim().toUpperCase();
+          if (CODE_REGEX.test(c)) return c;
+        }
+
+        var h = window.location.hash.replace(/^#/, '').trim().toUpperCase();
+        if (CODE_REGEX.test(h)) return h;
+
+        return null;
+      }
+
+      var code = extractCode();
+      var playBase = 'https://play.google.com/store/apps/details?id=' + PACKAGE_ID;
+      var playUrl = code
+        ? playBase + '&referrer=' + encodeURIComponent('campaign=' + code)
+        : playBase;
+
+      var openBtn = document.getElementById('open-app-btn');
+      var playBtn = document.getElementById('play-store-btn');
+      var copyBtn = document.getElementById('copy-code-btn');
+      var codeBox = document.getElementById('code-box');
+      var codeValue = document.getElementById('code-value');
+      var toast = document.getElementById('toast');
+
+      playBtn.href = playUrl;
+
+      if (code) {
+        codeBox.style.display = 'inline-flex';
+        codeValue.textContent = code;
+        copyBtn.style.display = 'block';
+
+        var isAndroid = /Android/i.test(navigator.userAgent);
+        if (isAndroid) {
+          openBtn.href =
+            'intent://ashraf-alrashidi.github.io/c/' + code +
+            '#Intent;scheme=https;package=' + PACKAGE_ID +
+            ';S.browser_fallback_url=' + encodeURIComponent(playUrl) + ';end';
+        } else {
+          openBtn.href = 'shaghaf://c/' + code;
+        }
+
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(function () {
+              toast.textContent = 'تم نسخ الكود: ' + code;
+            });
+          } else {
+            toast.textContent = 'كود الحملة: ' + code;
+          }
+        });
+
+        var url =
+          'https://firestore.googleapis.com/v1/projects/' +
+          encodeURIComponent(FIREBASE_PROJECT_ID) +
+          '/databases/(default)/documents/campaigns/' +
+          encodeURIComponent(code);
+
+        fetch(url)
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (doc) {
+            if (!doc || !doc.fields) return;
+            var name = doc.fields.name && doc.fields.name.stringValue;
+            var dua = doc.fields.dua && doc.fields.dua.stringValue;
+            var totals = doc.fields.totals && doc.fields.totals.mapValue && doc.fields.totals.mapValue.fields;
+
+            if (name) {
+              document.getElementById('campaign-subtitle').textContent = 'صدقة جارية على روح';
+              document.getElementById('campaign-name').textContent = name;
+              document.title = 'صدقة جارية: ' + name + ' | شغف';
+            }
+            if (dua) {
+              document.getElementById('campaign-dua').textContent = dua;
+            }
+            if (totals) {
+              var num = function (f) { return Number((f && f.integerValue) || 0); };
+              var fmt = function (n) { return n.toLocaleString('ar-EG'); };
+              document.getElementById('stat-tasbih').textContent = fmt(num(totals.tasbih));
+              document.getElementById('stat-salawat').textContent = fmt(num(totals.salawat));
+              document.getElementById('stat-pages').textContent = fmt(num(totals.quranPages));
+              var surahs = num(totals.quranSurahs);
+              var juz = num(totals.quranJuz);
+              document.getElementById('stat-surahs').textContent =
+                fmt(surahs) + ' سورة • ' + fmt(juz) + ' جزء';
+              document.getElementById('stats-grid').classList.add('visible');
+            }
+          })
+          .catch(function () {});
+      } else {
+        document.getElementById('campaign-name').textContent = 'تطبيق شغف للصدقة الجارية';
+        openBtn.href = playUrl;
+        openBtn.textContent = 'افتح في التطبيق';
+      }
+    })();
+  </script>
+</body>
+</html>
