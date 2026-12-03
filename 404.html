@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حملة صدقة جارية | تطبيق شغف</title>
+  <meta name="description" content="شارك في حملة الصدقة الجارية بالتسبيح وقراءة القرآن والصلاة على النبي ﷺ عبر تطبيق شغف." />
+  <meta property="og:title" content="حملة صدقة جارية | تطبيق شغف" />
+  <meta property="og:description" content="شارك معنا في التسبيح وقراءة القرآن والصلاة على النبي ﷺ عبر تطبيق شغف." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0F0D" />
+  <script>
+    (function () {
+      var pathParts = window.location.pathname.split('/').filter(Boolean);
+      var codeRegex = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/;
+      if (pathParts.length >= 2 && pathParts[0].toLowerCase() === 'c') {
+        var code = pathParts[1].trim().toUpperCase();
+        if (codeRegex.test(code)) {
+          window.location.replace('/c/?code=' + encodeURIComponent(code));
+          return;
+        }
+      }
+      if (pathParts.length === 1 && pathParts[0].toLowerCase() === 'c') {
+        window.location.replace('/c/' + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, 'Cairo', sans-serif;
+      background: #0A0F0D;
+      color: #E8F5F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .box {
+      max-width: 420px;
+      background: #111A16;
+      border: 1px solid rgba(0, 200, 150, 0.35);
+      border-radius: 20px;
+      padding: 26px 22px;
+    }
+    h1 { margin: 0 0 10px; font-size: 22px; color: #FFFFFF; }
+    p { margin: 0 0 18px; color: #9DB5AA; font-size: 14px; line-height: 1.7; }
+    a {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: #00C896;
+      color: #05130E;
+      font-weight: 800;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>جاري تحويلك لحملة الصدقة الجارية...</h1>
+    <p>إذا لم يتم التحويل تلقائياً خلال ثانية، اضغط على الزر أدناه لفتح صفحة الحملة في تطبيق شغف.</p>
+    <a href="/c/">الانتقال إلى حملات الصدقة الجارية</a>
+  </div>
+</body>
+</html>
