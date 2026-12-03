@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ashraf.first_app",
+      "sha256_cert_fingerprints": [
+        "38:ED:CB:F8:25:D4:03:26:56:ED:4C:29:FA:13:0F:65:49:68:F6:AA:DE:0C:35:60:13:E9:0B:87:55:E8:9E:EC",
+        "19:9A:1F:D9:EF:82:2A:31:41:1B:FD:2F:62:D6:43:F8:F8:D9:72:8B:C9:87:6E:92:5F:87:19:41:09:22:CB:12"
+      ]
+    }
+  }
+]
